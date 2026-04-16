@@ -1,0 +1,50 @@
+# ─── Python ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Virtual Environment ───────────────────────────────
+venv/
+.venv/
+env/
+
+# ─── IDE ────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Environment ───────────────────────────────────────
+.env
+.env.local
+.env.production
+
+# ─── ML Models (large files) ──────────────────────────
+backend/saved_models/
+ml_training/data/
+ml_training/*.pt
+ml_training/*.bin
+
+# ─── Node ──────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+
+# ─── Docker ────────────────────────────────────────────
+docker-compose.override.yml
+
+# ─── Logs ──────────────────────────────────────────────
+*.log
+logs/
+
+# ─── OS ────────────────────────────────────────────────
+Thumbs.db
+.DS_Store

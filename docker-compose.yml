@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # ─── Backend API ──────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: fosd-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017
+      - MONGODB_DB_NAME=figure_of_speech_db
+      - MONGODB_ENABLED=true
+      - REDIS_URI=redis://redis:6379
+      - REDIS_ENABLED=true
+      - ML_ENABLED=false
+      - SPACY_MODEL=en_core_web_sm
+      - DEBUG=false
+    depends_on:
+      mongodb:
+        condition: service_started
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - fosd-network
+    volumes:
+      - model_data:/app/saved_models
+
+  # ─── MongoDB ──────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    container_name: fosd-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+    networks:
+      - fosd-network
+
+  # ─── Redis ────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: fosd-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - fosd-network
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
+
+  # ─── Frontend (optional — for production builds) ──────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: fosd-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - fosd-network
+    profiles:
+      - production
+
+volumes:
+  mongo_data:
+  model_data:
+
+networks:
+  fosd-network:
+    driver: bridge
