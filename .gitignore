@@ -31,6 +31,15 @@ backend/saved_models/
 ml_training/data/
 ml_training/*.pt
 ml_training/*.bin
+hf_models/
+*.whl
+
+# ─── Local scratch / verification artifacts ───────────
+deps.txt
+deps2.txt
+torch_check.txt
+verify.txt
+evaluate.log
 
 # ─── Node ──────────────────────────────────────────────
 node_modules/

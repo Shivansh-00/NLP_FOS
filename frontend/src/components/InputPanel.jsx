@@ -64,7 +64,7 @@ export default function InputPanel({
   return (
     <div className="glass-card p-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-4">
         <div>
           <h2 className="text-lg font-semibold text-surface-100 flex items-center gap-2">
             <span className="w-8 h-8 rounded-lg bg-primary-600/20 flex items-center justify-center">
@@ -98,9 +98,9 @@ export default function InputPanel({
       </div>
 
       {/* Poetry Style Selector */}
-      <div className="flex items-center gap-3 mb-5">
-        <span className="text-xs text-surface-500 font-medium">Poetry Style:</span>
-        <div className="flex gap-1.5">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
+        <span className="text-xs text-surface-500 font-medium whitespace-nowrap">Poetry Style:</span>
+        <div className="flex gap-1.5 overflow-x-auto pb-2 sm:pb-0 hide-scrollbar w-full">
           {STYLES.map((s) => (
             <button
               key={s.value}
@@ -115,25 +115,25 @@ export default function InputPanel({
               `}
               id={`style-${s.value}`}
             >
-              <span>{s.icon}</span>
-              <span>{s.label}</span>
+              <span className="shrink-0">{s.icon}</span>
+              <span className="whitespace-nowrap">{s.label}</span>
             </button>
           ))}
         </div>
       </div>
 
       {/* Action Buttons */}
-      <div className="flex items-center gap-3 flex-wrap">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-wrap">
         <button
           onClick={handleDetect}
           disabled={!text.trim() || loading.detect}
-          className="btn-primary flex items-center gap-2 text-sm"
+          className="btn-primary flex items-center justify-center gap-2 text-sm w-full sm:w-auto"
           id="detect-button"
         >
           {loading.detect ? (
-            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0" />
           ) : (
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.35-4.35" />
             </svg>
@@ -144,13 +144,13 @@ export default function InputPanel({
         <button
           onClick={handleGenerate}
           disabled={!text.trim() || loading.generate}
-          className="btn-accent flex items-center gap-2 text-sm"
+          className="btn-accent flex items-center justify-center gap-2 text-sm w-full sm:w-auto"
           id="generate-button"
         >
           {loading.generate ? (
-            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin shrink-0" />
           ) : (
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
           )}
@@ -160,17 +160,17 @@ export default function InputPanel({
         <button
           onClick={handleBoth}
           disabled={!text.trim() || loading.detect || loading.generate}
-          className="btn-secondary flex items-center gap-2 text-sm"
+          className="btn-secondary flex items-center justify-center gap-2 text-sm w-full sm:w-auto"
           id="both-button"
         >
           🎯 Both
         </button>
 
-        <div className="flex-1" />
+        <div className="flex-1 w-full sm:w-auto min-w-0" />
 
         <button
           onClick={handleSample}
-          className="text-xs text-primary-400 hover:text-primary-300 transition-colors underline underline-offset-2 decoration-primary-400/30"
+          className="text-xs text-primary-400 hover:text-primary-300 transition-colors underline underline-offset-2 decoration-primary-400/30 w-full sm:w-auto text-center sm:text-right py-2 sm:py-0 mt-2 sm:mt-0"
           id="sample-button"
         >
           Try a sample

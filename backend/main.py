@@ -17,6 +17,8 @@ from models.ml_models import ModelManager
 from services.detection_service import DetectionService
 from services.generation_service import GenerationService
 from utils.cache import CacheManager
+from fastapi.openapi.docs import get_swagger_ui_html
+import threading
 
 # Configure logging
 logging.basicConfig(
@@ -98,9 +100,25 @@ app = FastAPI(
     ),
     version=get_settings().app_version,
     lifespan=lifespan,
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url=None,
+    redoc_url=None,
 )
+
+# API Docs App (running on a separate port)
+docs_app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+@docs_app.get("/docs", include_in_schema=False)
+async def get_docs():
+    settings_local = get_settings()
+    host = "127.0.0.1" if settings_local.host == "0.0.0.0" else settings_local.host
+    return get_swagger_ui_html(
+        openapi_url=f"http://{host}:{settings_local.port}/openapi.json",
+        title="Figure of Speech Detector - Docs"
+    )
+
+@docs_app.get("/", include_in_schema=False)
+async def docs_root():
+    return {"message": "Visit /docs for the API documentation"}
 
 # CORS middleware
 settings = get_settings()
@@ -129,4 +147,19 @@ async def root():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("backend.main:app", host=settings.host, port=settings.port, reload=settings.debug)
+    import time
+    import subprocess
+    import sys
+    
+    settings_main = get_settings()
+
+    # Start docs app in a background subprocess to avoid thread signal errors
+    subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "main:docs_app", "--host", settings_main.host, "--port", str(settings_main.port + 1), "--log-level", "warning"]
+    )
+    
+    # Needs a tiny delay so logs interleave cleanly
+    time.sleep(0.5)
+    
+    # Run main app in main thread
+    uvicorn.run("main:app", host=settings_main.host, port=settings_main.port, reload=settings_main.debug)

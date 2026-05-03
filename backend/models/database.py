@@ -5,8 +5,12 @@ Database layer with async MongoDB (Motor) and in-memory fallback.
 import logging
 from datetime import datetime, timezone
 from typing import Optional, Any
-from motor.motor_asyncio import AsyncIOMotorClient
 from config import get_settings
+
+try:
+    from motor.motor_asyncio import AsyncIOMotorClient
+except ImportError:
+    AsyncIOMotorClient = None
 
 logger = logging.getLogger(__name__)
 
@@ -68,8 +72,8 @@ class Database:
         """Connect to MongoDB."""
         settings = get_settings()
 
-        if not settings.mongodb_enabled:
-            logger.info("MongoDB disabled. Using in-memory store.")
+        if not settings.mongodb_enabled or AsyncIOMotorClient is None:
+            logger.info("MongoDB disabled or motor not installed. Using in-memory store.")
             return False
 
         try:

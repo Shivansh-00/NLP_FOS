@@ -57,7 +57,7 @@ export default function DetectionPanel({ result, loading }) {
   return (
     <div className="glass-card p-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between mb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-5 gap-3">
         <h2 className="text-lg font-semibold text-surface-100 flex items-center gap-2">
           <span className="w-8 h-8 rounded-lg bg-rose-600/20 flex items-center justify-center">
             <svg className="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -106,11 +106,11 @@ export default function DetectionPanel({ result, loading }) {
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div className="flex items-start justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <span className={`badge ${BADGE_CLASSES[device.type] || 'badge-default'}`}>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className={`badge ${BADGE_CLASSES[device.type] || 'badge-default'} whitespace-nowrap`}>
                         {device.type}
                       </span>
-                      <span className="text-[10px] text-surface-600 uppercase tracking-wider">
+                      <span className="text-[10px] text-surface-600 uppercase tracking-wider whitespace-nowrap">
                         {device.source}
                       </span>
                     </div>

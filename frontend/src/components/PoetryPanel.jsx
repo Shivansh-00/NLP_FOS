@@ -103,9 +103,9 @@ export default function PoetryPanel({ result, loading, onFeedback }) {
   }, [result?.poem]);
 
   return (
-    <div className="glass-card p-6 animate-fade-in">
+    <div className="glass-card p-4 sm:p-6 animate-fade-in relative">
       {/* Header */}
-      <div className="flex items-center justify-between mb-5">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-5 gap-4">
         <h2 className="text-lg font-semibold text-surface-100 flex items-center gap-2">
           <span className="w-8 h-8 rounded-lg bg-accent-600/20 flex items-center justify-center">
             <svg className="w-4 h-4 text-accent-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -114,9 +114,9 @@ export default function PoetryPanel({ result, loading, onFeedback }) {
           </span>
           Generated Poetry
         </h2>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center flex-wrap gap-3 w-full sm:w-auto justify-between sm:justify-end">
           {result && (
-            <span className="text-xs text-surface-500 font-mono">
+            <span className="text-[10px] sm:text-xs text-surface-500 font-mono">
               {result.processing_time_ms?.toFixed(0)}ms • {result.style}
             </span>
           )}
@@ -148,7 +148,7 @@ export default function PoetryPanel({ result, loading, onFeedback }) {
               "
             </div>
 
-            <div className="pl-6 pr-4">
+            <div className="pl-4 pr-3 sm:pl-6 sm:pr-4 overflow-x-auto hide-scrollbar">
               <PoemDisplay poem={result.poem} />
             </div>
           </div>
@@ -173,9 +173,9 @@ export default function PoetryPanel({ result, loading, onFeedback }) {
           )}
 
           {/* Feedback */}
-          <div className="flex items-center justify-between pt-3 border-t border-surface-800/40">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-4 border-t border-surface-800/40 gap-3">
             <span className="text-xs text-surface-500">How's this poem?</span>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 justify-center">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}

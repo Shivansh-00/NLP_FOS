@@ -40,8 +40,8 @@ export default function App() {
     <Layout>
       <div className="space-y-6">
         {/* Hero Section */}
-        <div className="text-center mb-8 animate-fade-in">
-          <h1 className="text-3xl sm:text-4xl font-bold gradient-text mb-3 text-balance">
+        <div className="text-center mb-8 animate-fade-in px-2">
+          <h1 className="text-3xl sm:text-4xl font-bold gradient-text mb-3 text-balance leading-tight">
             Figure of Speech Detector & Poetic Generator
           </h1>
           <p className="text-surface-400 text-sm sm:text-base max-w-2xl mx-auto">
@@ -76,7 +76,7 @@ export default function App() {
         />
 
         {/* Results Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <DetectionPanel
             result={detectionResult}
             loading={loading.detect}
